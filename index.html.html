@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dearest Kuki ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap');
+
+        :root {
+            --primary-color: #ff8a80; /* Soft Pink */
+            --secondary-color: #ffab40; /* Warm Amber */
+            --background-color: #121212; /* Deep Dark */
+            --text-color: #ffffff;
+            --card-background: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            perspective: 1000px;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transition: transform 1.5s cubic-bezier(0.76, 0, 0.24, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Homepage */
+        #home {
+            transform: rotateY(0deg);
+        }
+
+        .welcome-animation {
+            animation: fadeInWelcome 3s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInWelcome {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-animation h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff8a80, 0 0 20px #ff8a80, 0 0 30px #ff8a80; }
+            to { text-shadow: 0 0 20px #ffab40, 0 0 30px #ffab40, 0 0 40px #ffab40; }
+        }
+
+        .welcome-animation p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInWelcome 4s ease-out forwards;
+        }
+
+        .proceed-btn {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--background-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInWelcome 5s ease-out forwards;
+            font-weight: bold;
+        }
+
+        .proceed-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--primary-color);
+        }
+
+        /* Products Page */
+        #products {
+            transform: rotateY(180deg);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .product-card {
+            background: var(--card-background);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-card p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-to-cart-btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--background-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn.added {
+            background: #4CAF50; /* Green */
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .nav-buttons {
+            margin-top: 3rem;
+        }
+
+        .nav-btn {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            margin: 0 1rem;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+        }
+
+        /* Checkout Page */
+        #checkout {
+            transform: rotateY(180deg);
+        }
+
+        .checkout-form {
+            background: var(--card-background);
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+        }
+
+        #cart-summary {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        #cart-summary h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #cart-items li {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            list-style-type: '💖 ';
+        }
+
+
+        .send-love-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, #25D366, #128C7E); /* WhatsApp Green */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-weight: bold;
+        }
+
+        .send-love-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #25D366;
+        }
+
+        /* Page flip logic */
+        .flipped #home { transform: rotateY(-180deg); }
+        .flipped #products { transform: rotateY(0deg); }
+        .flipped-to-checkout #products { transform: rotateY(-180deg); }
+        .flipped-to-checkout #checkout { transform: rotateY(0deg); }
+
+        /* Floating Hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            opacity: 0;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: -10px; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <div class="container" id="main-container">
+
+        <!-- Homepage -->
+        <div class="page" id="home">
+            <div class="welcome-animation">
+                <h1>To My One & Only, Kuki</h1>
+                <p>Welcome to a little corner of the web dedicated entirely to you. <br>This is your personal cart, filled with all the love I have to give.</p>
+                <button class="proceed-btn" id="proceed-to-products">Enter Your Love Store</button>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div class="page" id="products">
+             <h2 class="page-title">Your Unlimited Treasures</h2>
+             <div class="products-grid">
+                <div class="product-card">
+                    <h3>Kisses</h3>
+                    <p>Gentle, passionate, and everything in between. Available 24/7.</p>
+                    <p><strong>Price: Free</strong></p>
+                    <button class="add-to-cart-btn" data-item="Kisses">Add to Cart</button>
+                </div>
+                 <div class="product-card">
+                    <h3>Hugs</h3>
+                    <p>Warm, comforting embraces to melt your stress away. Unlimited supply.</p>
+                    <p><strong>Price: Free</strong></p>
+                    <button class="add-to-cart-btn" data-item="Hugs">Add to Cart</button>
+                </div>
+                 <div class="product-card">
+                    <h3>Cuddles</h3>
+                    <p>Cozy, movie-night approved cuddles. Guaranteed to make you feel safe.</p>
+                    <p><strong>Price: Free</strong></p>
+                    <button class="add-to-cart-btn" data-item="Cuddles">Add to Cart</button>
+                </div>
+                 <div class="product-card">
+                    <h3>Intimate Moments</h3>
+                    <p>Passionate encounters reserved just for you. My body and soul are yours.</p>
+                    <p><strong>Price: Free</strong></p>
+                    <button class="add-to-cart-btn" data-item="Intimate Moments">Add to Cart</button>
+                </div>
+                 <div class="product-card">
+                    <h3>Romantic Dates</h3>
+                    <p>Adventures, fancy dinners, and simple moments made special.</p>
+                    <p><strong>Price: Free</strong></p>
+                    <button class="add-to-cart-btn" data-item="Romantic Dates">Add to Cart</button>
+                </div>
+                 <div class="product-card">
+                    <h3>My Entire Heart</h3>
+                    <p>The ultimate package. My love, my support, my future. All for you.</p>
+                    <p><strong>Price: Free</strong></p>
+                    <button class="add-to-cart-btn" data-item="My Entire Heart">Add to Cart</button>
+                </div>
+             </div>
+             <div class="nav-buttons">
+                <button class="nav-btn" id="go-to-checkout">Proceed to Checkout</button>
+             </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div class="page" id="checkout">
+            <div class="checkout-form">
+                <h2 class="page-title">Finalize Your Order of Love</h2>
+                <div id="cart-summary">
+                    <h4>Your Cart is Filled With:</h4>
+                    <ul id="cart-items">
+                        <!-- Cart items will be populated here by JavaScript -->
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp-number">Your WhatsApp Number</label>
+                    <input type="tel" id="whatsapp-number" placeholder="Enter your number to receive my love...">
+                </div>
+                <button class="send-love-btn" id="send-whatsapp-msg">Send My Love to Your DMs</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainContainer = document.getElementById('main-container');
+            const proceedToProductsBtn = document.getElementById('proceed-to-products');
+            const goToCheckoutBtn = document.getElementById('go-to-checkout');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const sendWhatsappBtn = document.getElementById('send-whatsapp-msg');
+            const cartItemsList = document.getElementById('cart-items');
+
+            let cart = new Set();
+
+            // Heart animation
+            const heartsContainer = document.getElementById('hearts-container');
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 5 + 's'; // 5-8 seconds
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }
+            setInterval(createHeart, 300);
+
+
+            // Page navigation
+            proceedToProductsBtn.addEventListener('click', () => {
+                mainContainer.classList.add('flipped');
+            });
+
+            goToCheckoutBtn.addEventListener('click', () => {
+                updateCartSummary();
+                mainContainer.classList.add('flipped-to-checkout');
+            });
+
+            // Add to cart logic
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const item = e.target.dataset.item;
+                    cart.add(item);
+                    e.target.textContent = 'Added! ❤️';
+                    e.target.classList.add('added');
+                    e.target.disabled = true;
+                });
+            });
+
+            function updateCartSummary() {
+                cartItemsList.innerHTML = '';
+                if (cart.size === 0) {
+                     cartItemsList.innerHTML = '<li>Your cart is empty! Go back and add some love.</li>';
+                } else {
+                    cart.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item;
+                        cartItemsList.appendChild(li);
+                    });
+                }
+            }
+
+            // WhatsApp functionality
+            sendWhatsappBtn.addEventListener('click', () => {
+                const numberInput = document.getElementById('whatsapp-number');
+                const whatsappNumber = numberInput.value.replace(/[^0-9]/g, '');
+
+                if (whatsappNumber.length < 10) {
+                    alert('My Love, please enter a valid WhatsApp number so I can shower you with affection!');
+                    return;
+                }
+
+                let message = `Hello my dearest Kuki,%0A%0AThis is a message straight from my heart, delivered via the little website I made just for you.%0A%0AI wanted to remind you how much I love you. You are my everything, my sun, my moon, and all my stars. My world is infinitely better with you in it.%0A%0AYou just "ordered":%0A`;
+                cart.forEach(item => {
+                    message += `- ${item}%0A`;
+                });
+                 message += `%0AConsider this a lifetime subscription to all my love and affection. It's all yours, forever and always.%0A%0AI love you more than words can say.%0A%0AYours Forever,`;
+
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+
+    </script>
+</body>
+</html>
